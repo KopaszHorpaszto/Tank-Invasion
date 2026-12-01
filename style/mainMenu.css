@@ -1,0 +1,160 @@
+#mainMenuOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 1304px;
+    height: 1024px;
+    z-index: 5;
+
+    background: #475857;
+}
+
+    #mainMenuTitle {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+
+        width: 600px;
+        align-items: center;
+
+        border-left: 10px solid #293f3d;
+        border-bottom: 10px solid #293f3d;
+        border-right: 10px solid #293f3d;
+        background: #475857;
+
+        color: lightgray;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        font-size: 120px;
+        font-weight: bold;
+    }
+
+        #mainMenuButtons button {
+            position: absolute;
+
+            border: none;
+            background: none;
+
+            color: lightgray;
+
+            cursor: pointer;
+        }
+
+            #playButton {
+                top: 500px;
+                left: 50%;
+                transform: translateX(-50%);
+
+                font-size: 85px;
+            }
+
+                #playButton:hover {
+                    color: lightcyan;
+                    font-size: 95px;
+                }
+
+            #quitButton {
+                right: 20px;
+                bottom: 20px;
+
+                font-size: 25px;
+            } 
+
+                #quitButton:hover {
+                    color: lightcyan;
+                    font-size: 27px;
+                }
+            
+            #profileButton {
+                left: 250px;
+                top: 10px;
+                
+                font-size: 25px;
+            }
+
+                #profileButton:hover {
+                    color: lightcyan;
+                    font-size: 26px;
+                    text-decoration: underline solid #bfdfdf 2px;
+                }
+
+            #creditsButton {
+                top: 10px;
+                right: 10px;
+
+                font-size: 18px;
+            }
+
+                #creditsButton:hover {
+                    color: lightcyan;
+                    font-size: 19px;
+                    text-decoration: underline solid #bfdfdf 2px;
+                }
+
+    #versionInfo {
+        position: absolute;
+        bottom: 10px;
+        left: 10px;
+
+        font-family: Arial, sans-serif;
+        font-size: 27px;
+
+        cursor: default;
+    }
+
+    #quitConfirmation {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: #000000b8;
+    }
+
+    #quitConfirmation[aria-hidden="false"] {
+        display: flex;
+    }
+
+    #quitConfirmationPanel {
+        width: min(520px, calc(100% - 48px));
+        padding: 32px;
+        border: none;
+        background: none;
+        color: lightgray;
+        text-align: center;
+    }
+
+    #quitConfirmationTitle {
+        margin-bottom: 16px;
+        font-family: "Segoe Print", cursive;
+        font-size: 42px;
+    }
+
+    #quitConfirmationMessage {
+        margin-bottom: 24px;
+        font-size: 20px;
+    }
+
+    #quitConfirmationPanel > div {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+    }
+
+    #quitConfirmationPanel button {
+        width: auto;
+        height: auto;
+        padding: 4px 12px;
+        border: none;
+        background: none;
+        color: lightgray;
+        font-size: 24px;
+    }
+
+    #quitConfirmationPanel button:hover,
+    #quitConfirmationPanel button:focus-visible {
+        transform: scale(1.15);
+    }

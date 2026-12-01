@@ -1,0 +1,76 @@
+#creditsOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 1304px;
+    height: 1024px;
+    z-index: 6;
+
+    background: #475857;
+}
+
+#creditsDeveloper {
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    color: lightgray;
+    font-family: "Segoe Print", cursive;
+    font-size: 50px;
+    text-decoration: underline;
+
+    cursor: default;
+}
+
+#creditsDeveloperImage {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 200px;
+    height: 200px;
+
+    border: 7px solid #042424;
+    border-radius: 50%;
+}
+
+#creditsDeveloperImage:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    border: 8px solid #043030;
+}
+
+#creditsBackButton {
+        position: absolute;
+	    bottom: 0px;
+	    right: 20px;
+
+	    border: none;
+	    background: none;
+
+	    color: lightgray;
+        font-family: "Segoe Print", cursive;
+	    font-size: 30px;
+
+	    cursor: pointer;
+    }
+
+    #creditsBackButton:hover {
+        transform: scale(1.15);
+        text-decoration: underline;
+        color: lightcyan;
+    }
+
+#creditsRealPic {
+    position: absolute;
+    bottom: 5px;
+    left: 5px;
+
+    color: lightgray;
+    font-family: "Segoe Print", cursive;
+    font-size: 20px;
+
+    cursor: default;
+}

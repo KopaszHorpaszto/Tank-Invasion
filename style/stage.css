@@ -1,0 +1,209 @@
+
+/*  This file contains the CSS for the game stage, including:
+    the game container, 
+    the game stage, 
+    the canvas, 
+    and the game settings. 
+*/
+
+/* Standard file look:
+
+#ID element {
+    positioning;
+
+    sizing, display & spacing;
+
+    Coloring;
+
+    Text;
+
+    Other...;
+*/
+
+#game-container {
+    position: fixed;
+
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+    #game-stage {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+
+        width: 1304px;
+        height: 1024px;
+        transform-origin: center center;
+        --game-scale: 1;
+        transform: translate(-50%, -50%) scale(var(--game-scale));
+
+        background: #111;
+    }
+
+    /* Game */
+    canvas {
+        display: block;
+        width: 1024px;
+        height: 1024px;
+        
+        background: #698882;
+
+        cursor: url("../assets/textures/frames/crosshair/crosshair.png") 16 16, crosshair;
+    }
+
+    #gameNotificationCanvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 2;
+        background: transparent;
+        pointer-events: none;
+    }
+
+    #gameSettings {
+        position: absolute;
+        top: 0;
+        left: 0;
+
+        width: 1024px;
+        height: 57px;
+        z-index: 1;
+
+        background: #698882;
+        border-bottom: 7px solid #344a48;
+    }
+
+    #inGameMuteButton {
+        position: absolute;
+        top: 10px;
+        left: 15px;
+
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        border: none;
+        background: none;
+
+        cursor: pointer;
+    }
+
+        #inGameMuteButton img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+            #inGameMuteButton:hover {
+                transform: scale(1.15);
+            }
+    
+    #help {
+        position: absolute;
+        left: 6%;
+        top: 5px;
+        z-index: 2;
+
+        background: none;
+        border: none;
+
+        color: lightgray;
+        font-size: 23px;
+        font-family: "Segoe Print", cursive;
+
+        cursor: pointer;
+    }
+
+        #help:hover {
+            text-decoration: underline;
+            color: white;
+            font-size: 24px;
+        }
+
+    .gameOptions {
+        position: absolute;
+        top: 0;
+        left: 110px;
+        right: 16px;
+        height: 49px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 18px;
+    }
+
+    #auto-start {
+        flex: 0 1 auto;
+        min-width: 0;
+    }
+
+    /* auto start button properties */
+    #autoStartButton {
+        display: block;
+        width: max-content;
+        max-width: 100%;
+        border: 0;
+        background: transparent;
+
+        white-space: normal;
+        text-align: right;
+        line-height: 1.1;
+        font-family: "Segoe Print", cursive;
+        font-size: 20px;
+        color: lightgray;
+
+        cursor: pointer;
+    }
+
+        #autoStartButton:hover {
+            color: lightcyan
+        }
+
+        #autoStartButton.enabled {
+            color: lightcyan
+        }
+    
+    /* game speed properties */
+    #gameSpeedModifier {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 4px;
+    }
+
+        /* game speed parent */
+        .gameSpeed {
+            position: static !important;
+            width: auto !important;
+            padding: 3px 6px !important;
+            border: 0;
+            border-radius: 0;
+            background: #698882;
+
+            font-family: inherit;
+            font-size: 20px;
+            color: lightgray;
+            
+            cursor: pointer;
+        }
+            
+            #gameSpeedModifier .gameSpeed {
+                border: 2px solid #344a48;
+            }
+
+                /* game speed button hover color change */
+                .gameSpeed:hover {
+                    background: #78928f;
+                }
+
+                /* game speed button activate color change */
+                .gameSpeed.active {
+                    background: #78928f;
+                    color: white;
+                }

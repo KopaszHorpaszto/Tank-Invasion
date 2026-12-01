@@ -1,0 +1,106 @@
+#mapSelectionOverlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+
+	width: 1304px;
+	height: 1024px;
+	z-index: 4;
+
+	background: #475857;
+}
+
+	#mapSelectionTitle {
+		position: absolute;
+		top: 0;
+		left: 50%;
+		transform: translateX(-50%);
+
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		width: max-content;
+		max-width: calc(100% - 40px);
+		padding: 0 24px;
+
+		border-left: 10px solid #293f3d;
+        border-bottom: 10px solid #293f3d;
+        border-right: 10px solid #293f3d;
+		background: #475857;
+
+		color: lightgray;
+		font-family: Arial, sans-serif;
+		text-align: center;
+		font-size: clamp(56px, 9vw, 120px);
+		line-height: 1.1;
+		font-weight: bold;
+	}
+
+	#mapSelection {
+		position: absolute;
+		top: 55%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+
+		display: grid;
+		grid-template-columns: repeat(3, 350px);
+		gap: 25px;
+	}
+
+		#mapSelection button {
+			width: 350px;
+			height: 330px;
+
+            padding: 0px;
+            overflow: hidden;
+
+			border: none;
+
+			cursor: pointer;
+		}
+
+        #mapSelection button img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #mapSelection button span {
+			width: 100%;
+            height: 100%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-family: Arial, sans-serif;
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+			#mapSelection button:hover {
+                width: 358px;
+                height: 338px;
+			}
+
+#backToMainMenuButton {
+	position: absolute;
+	bottom: 0px;
+	right: 20px;
+
+	border: none;
+	background: none;
+
+	color: lightgray;
+    font-family: "Segoe Print", cursive;
+	font-size: 30px;
+
+	cursor: pointer;
+}
+
+	#backToMainMenuButton:hover {
+        transform: scale(1.15);
+		text-decoration: underline;
+		color: lightcyan;
+	}

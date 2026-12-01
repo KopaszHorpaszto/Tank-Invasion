@@ -1,0 +1,371 @@
+#tower-info {
+	position: absolute;
+	left: 10px;
+	top: 70px;
+	z-index: 1;
+	pointer-events: none;
+
+	height: 500px;
+	width: 350px;
+	padding: 12px 10px;
+
+	background: #586b69a2;
+	border: 5px solid #405552;
+
+	font-family: "Segoe Print", cursive;
+	color: #cbd7e2 !important;
+}
+
+#tower-info button {
+	pointer-events: auto;
+}
+
+#tower-info-drag-handle {
+	position: absolute;
+	z-index: 3;
+	top: -5px;
+	left: 0;
+	right: 0;
+	height: 10px;
+	border-top: 5px solid transparent;
+	pointer-events: auto;
+	cursor: pointer;
+	touch-action: none;
+}
+
+#tower-info-drag-handle:hover,
+#tower-info-drag-handle.dragging {
+	border-top: 7px solid #b9f2c5;
+	background: rgba(185, 242, 197, 0.2);
+	box-shadow: 0 0 10px rgba(185, 242, 197, 0.8);
+}
+
+#tower-info-drag-handle.dragging {
+	cursor: grabbing;
+}
+
+	#tower-info-icon {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		transform: rotate(135deg);
+    }
+
+    #tower-info-name #tower-info-icon {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 96px;
+        height: 96px;
+    }
+
+    #tower-info-title {
+        position: absolute;
+        left: 50%;
+		top: 10px;
+		height: 35px;
+		transform: translateX(-50%);
+        overflow: hidden;
+		white-space: nowrap;
+
+        color:lightgray;
+        font-size: 20px;
+        line-height: 1.15;
+        text-align: right;
+    }
+
+    html[lang="pl"] #tower-info-title {
+        font-size: 17px;
+    }
+
+    #tower-info-cost {
+	    position: absolute;
+	    right: 15px;
+	    top: 6px;
+
+	    color: #f1c40f;
+	    font-size: 20px;
+    }
+
+    #tower-info-description {
+	    position: absolute;
+	    left: 5px;
+	    top: 80px;
+
+	    font-size: 20px;
+    }
+
+    #tower-info-stats {
+	    position: absolute;
+	    left: 5px;
+	    right: 10px;
+	    bottom: 80px;
+
+	    display: flex;
+	    flex-direction: column;
+	    gap: 2px;
+
+	    font-size: 17px;
+    }
+
+    #tower-info-stats > span {
+	    display: flex;
+	    align-items: flex-start;
+	    gap: 10px;
+    }
+
+    #info-shrink-container {
+	    white-space: nowrap;
+    }
+
+    #tower-info-stats .upgrade-preview {
+        color: #b9f2c5;
+        font-weight: bold;
+    }
+
+        .stat-label {
+	        display: block;
+        }
+
+	#tower-action-buttons {
+        position: absolute;
+        right: 8px;
+        bottom: 5px;
+
+        display: flex;
+        width: auto;
+        height: 40px;
+        gap: 8px;
+    }
+
+	#cancelPlacementButton {
+		position: absolute;
+		bottom: 5px;
+		right: 5px;
+
+		padding: 5px 12px;
+		transform: none;
+
+		border: none;
+		border-radius: 0;
+		background: none;
+
+		color: #f1c40f;
+		font-family: "Segoe Print", cursive;
+		font-size: 15px;
+
+		cursor: pointer;
+	}
+
+		#cancelPlacementButton:hover {
+			font-size: 17px;
+	    	text-decoration: underline solid #f1c40f 2px;
+    	}
+
+	#upgradePlacedTowerButton,
+    #sellPlacedTowerButton {
+        position: static;
+
+        flex: 0 0 40px;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border: none;
+        border-radius: 0;
+        background: none;
+
+        cursor: pointer;
+    }
+
+    	#upgradePlacedTowerButton img,
+    	#sellPlacedTowerButton img {
+        	width: 35px;
+        	height: 35px;
+        	object-fit: contain;
+        	pointer-events: none;
+
+        	transition:
+            	transform 160ms ease,
+            	filter 160ms ease;
+    	}
+
+    		#upgradePlacedTowerButton:hover img,
+    		#sellPlacedTowerButton:hover img {
+        		transform: scale(1.2);
+        		filter:
+            		brightness(1.35)
+            		saturate(1.35)
+            		drop-shadow(0 0 6px rgba(206, 186, 95, 0.9));
+    		}
+
+    		#upgradePlacedTowerButton:disabled {
+        		opacity: 0.55;
+
+        		cursor: default;
+    		}
+
+    		#upgradePlacedTowerButton.unaffordable img {
+        		opacity: 0.45;
+    		}
+
+    .tower-action-popup {
+        position: absolute;
+        z-index: 2;
+
+        display: none;
+        visibility: hidden;
+        min-width: 58px;
+        padding: 3px 7px;
+
+        border: none;
+        background: none;
+
+        color: #f1c40f;
+        font-size: 20px;
+        text-align: center;
+        pointer-events: none;
+    }
+
+    	#upgradeCostPopup {
+        	right: calc(100% - 20px);
+        	bottom: 48px;
+        	transform: translateX(50%);
+    	}
+
+    	#sellValuePopup {
+        	right: 20px;
+        	bottom: 48px;
+        	transform: translateX(50%);
+    	}
+
+#enemy-info {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+
+	height: 298px;
+	width: 272px;
+	padding: 12px 10px;
+
+	border-top: 8px solid #405552;
+	background: #586b69;
+
+	font-family: "Segoe Print", cursive;
+	color: lightgray !important;
+}
+
+	#cancelEnemySelectionButton {
+		position: absolute;
+		bottom: 0;
+		right: 0;
+
+		padding: 5px 12px;
+		transform: none;
+
+		border: none;
+		border-radius: 0;
+		background: none;
+
+		color: #f1c40f;
+		font-family: "Segoe Print", cursive;
+		font-size: 20px;
+
+		cursor: pointer;
+	}
+
+    	#cancelEnemySelectionButton:hover {
+	    	font-size: 22px;
+	    	text-decoration: underline solid #f1c40f 2px;
+    	}
+
+    	#subornEnemy {
+    	    position: absolute;
+    	    left: 12px;
+    	    bottom: 12px;
+    	    width: 40px;
+    	    height: 40px;
+    	    padding: 0;
+    	    display: flex;
+    	    align-items: center;
+    	    justify-content: center;
+    	    border: none;
+    	    border-radius: 0;
+    	    background: none;
+    	    cursor: pointer;
+    	}
+
+    	#subornEnemy img {
+    	    width: 35px;
+    	    height: 35px;
+    	    object-fit: contain;
+    	    pointer-events: none;
+    	    transition:
+    	        transform 160ms ease,
+    	        filter 160ms ease;
+    	}
+
+    	#subornEnemy:hover img {
+    	    transform: scale(1.2);
+    	    filter:
+    	        brightness(1.35)
+    	        saturate(1.35)
+    	        drop-shadow(0 0 6px rgba(206, 186, 95, 0.9));
+    	}
+
+    	#subornEnemy:disabled {
+    	    opacity: 0.55;
+    	    cursor: default;
+    	}
+
+    	#subornCostPopup {
+    	    left: 32px;
+    	    bottom: 48px;
+    	    transform: translateX(-50%);
+    	}
+
+
+    #enemy-info {
+	    display: none;
+    }
+
+    #enemy-info-name {
+	    position: absolute;
+	    left: 20px;
+	    top: 2px;
+        
+		white-space: nowrap;
+	    font-size: 25px;
+    }
+
+    #enemy-info-icon {
+	    position: absolute;
+	    left: 18px;
+	    top: 55px;
+
+	    width: 95px;
+	    height: 95px;
+	    object-fit: contain;
+	    transform: rotate(225deg);
+    }
+
+    #enemy-info-health {
+	    position: absolute;
+	    left: 125px;
+	    right: 15px;
+	    top: 98px;
+
+	    height: 18px;
+	    background: #111;
+    }
+
+    #enemy-info-health-bar {
+	    height: 100%;
+	    width: 100%;
+
+	    background: #2ecc71;
+	    transition: width 0.1s linear;
+    }

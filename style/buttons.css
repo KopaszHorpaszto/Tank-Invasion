@@ -1,0 +1,46 @@
+.sharedsettings {
+    position: absolute;
+    left: 65px;
+    top: 8px;
+
+    z-index: 6;
+    background: none;
+    border: none;
+
+    font-size: 25px;
+
+    cursor: pointer;
+}
+
+    .sharedsettings img {
+        width: 40px;
+        height: 40px;
+        }
+
+            .sharedsettings:hover {
+                transform: scale(1.1);
+            }
+
+.sharedmutebutton {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    background: none;
+
+    cursor: pointer;
+}
+
+    .sharedmutebutton img {
+        display: block;
+        width: 36px;
+        height: 36px;
+    }
+
+        .sharedmutebutton:hover {
+            transform: scale(1.05);
+        }

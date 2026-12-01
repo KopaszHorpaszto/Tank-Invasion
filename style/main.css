@@ -1,0 +1,18 @@
+@import url("./base.css");
+@import url("./stage.css");
+@import url("./help.css");
+
+@import url("./buttons.css");
+
+@import url("./mainMenu.css");
+@import url("./credits.css");
+@import url("./mapSelection.css");
+@import url("./gameTweaks.css");
+
+@import url("./settings.css");
+
+@import url("./menu.css");
+@import url("./sidePanel.css");
+@import url("./infoPanels.css");
+
+@import url("./gameOver.css");

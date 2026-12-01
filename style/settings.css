@@ -1,0 +1,341 @@
+#settingsOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 1304px;
+    height: 1024px;
+    z-index: 6;
+
+    background: #475857;
+}
+
+    #settingsHeader {
+        position: absolute;
+        left: 10px;
+        top: 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    #settingsTitle {
+        font-size: 60px;
+        font-family: "Segoe Print", cursive;
+        text-decoration: underline;
+        color: lightgray;
+    }
+
+    #settingsIcon {
+        flex: 0 0 auto;
+    }
+
+        #settingsIcon img {
+            display: block;
+            width: 64px;
+            height: 64px;
+        }
+    
+    #settingsButtons {
+        position: absolute;
+        top: 100px;
+        left: 10px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+
+    }
+
+        #settingsButtons button {
+            width: auto;
+            padding: 0;
+            text-align: left;
+            background: none;
+            border: none;
+
+            white-space: nowrap;
+            font-size: 30px;
+            font-family: "Segoe Print", cursive;
+            color: lightgray;
+
+            cursor: pointer;
+        }
+
+            #settingsButtons button:hover {
+                transform: scale(1.15);
+                color: #e4e2e2;
+            }
+
+    #settingsBackButton {
+        position: absolute;
+	    bottom: 0px;
+	    right: 20px;
+
+	    border: none;
+	    background: none;
+
+	    color: lightgray;
+        font-family: "Segoe Print", cursive;
+	    font-size: 30px;
+
+	    cursor: pointer;
+    }
+
+        #settingsBackButton:hover {
+            transform: scale(1.15);
+            text-decoration: underline;
+            color: lightcyan;
+        }
+
+.settingsoverlays  {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 1304px;
+    height: 1024px;
+    z-index: 7;
+    display: none;
+    padding: 20px;
+
+    background: #475857;
+    color: #d3d3d3;
+}
+
+    .settingsoverlays h2 {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+
+        font-family: "Segoe Print", cursive;
+        font-size: 48px;
+        text-decoration: underline;
+    }
+
+    .settingsoverlays p,
+    .settingsoverlays ul,
+    .settingsoverlays .settingsOption {
+        position: absolute;
+        top: 120px;
+        left: 20px;
+
+        font-family: "Segoe Print", cursive;
+        font-size: 28px;
+    }
+
+    .settingsoverlays ul {
+        right: 40px;
+        padding-left: 32px;
+    }
+
+    .settingsoverlays li + li {
+        margin-top: 12px;
+    }
+
+    #controlSettingsOverlay .keybind-list {
+        position: absolute;
+        top: 100px;
+        left: 20px;
+        right: 40px;
+        bottom: 110px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-flow: column;
+        grid-template-rows: repeat(10, minmax(0, auto));
+        align-content: start;
+        gap: 10px 36px;
+        overflow-y: auto;
+        padding-right: 8px;
+        font-family: "Segoe Print", cursive;
+        font-size: 22px;
+    }
+
+    #controlSettingsOverlay .keybind-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    #controlSettingsOverlay .keybind-row span {
+        min-width: 0;
+    }
+
+    #controlSettingsOverlay .keybind-row button {
+        flex: 0 0 140px;
+        min-height: 42px;
+        padding: 4px 10px;
+        border: 2px solid #9cb4ae;
+        border-radius: 4px;
+        background: #354441;
+        color: #fff;
+        font: inherit;
+        text-align: center;
+        cursor: pointer;
+    }
+
+    #controlSettingsOverlay .keybind-row button:hover,
+    #controlSettingsOverlay .keybind-row button.listening {
+        border-color: #f1c40f;
+        background: #526d6a;
+    }
+
+    #controlSettingsOverlay #keybindStatus {
+        position: absolute;
+        left: 20px;
+        top: auto;
+        bottom: 58px;
+        max-width: 70%;
+        font-family: "Segoe Print", cursive;
+        font-size: 16px;
+    }
+
+    #controlSettingsOverlay #resetKeybindsButton {
+        position: absolute;
+        left: 20px;
+        bottom: 15px;
+        padding: 6px 12px;
+        border: 2px solid #9cb4ae;
+        border-radius: 4px;
+        background: #354441;
+        color: #fff;
+        cursor: pointer;
+    }
+
+    .settingsoverlays .settingsOption {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+    }
+
+    #advancedSettingsOverlay .advancedSettingsOptions {
+        position: absolute;
+        top: 105px;
+        left: 20px;
+        right: 20px;
+        bottom: 70px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        overflow-y: auto;
+        font-family: "Segoe Print", cursive;
+        font-size: 24px;
+    }
+
+    #advancedSettingsOverlay .settingsOption {
+        position: static;
+        top: auto;
+        left: auto;
+    }
+
+    #advancedSettingsOverlay .advancedSelectOption {
+        flex-wrap: wrap;
+    }
+
+    #advancedSettingsOverlay select {
+        min-width: 130px;
+        padding: 6px 10px;
+        border: 1px solid #d3d3d3;
+        border-radius: 4px;
+        background: #354441;
+        color: lightgray;
+        font-family: Arial, sans-serif;
+        font-size: 18px;
+    }
+
+    .languageSelectControl {
+        position: absolute;
+        top: 120px;
+        left: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        font-family: "Segoe Print", cursive;
+        font-size: 28px;
+    }
+
+    .languageSelectControl select {
+        width: 360px;
+        padding: 8px;
+        border: 1px solid #d3d3d3;
+        border-radius: 4px;
+        background: #354441;
+        color: lightgray;
+        font-family: Arial, sans-serif;
+        font-size: 18px;
+    }
+
+    #audioSettingsOverlay .audioVolumeSettings {
+        position: absolute;
+        top: 120px;
+        left: 20px;
+
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        width: 520px;
+
+        font-family: "Segoe Print", cursive;
+        font-size: 28px;
+    }
+
+    .audioThemeControl {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .audioThemeControl select {
+        width: 100%;
+        padding: 8px;
+        border: none;
+        border-radius: 4px;
+        background: #354441;
+        color: lightgray;
+        font-family: "Segoe Print", cursive;
+        font-size: 18px;
+    }
+
+    .audioVolumeControl {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        column-gap: 16px;
+    }
+
+    .audioVolumeControl input {
+        grid-column: 1 / -1;
+        width: 100%;
+        accent-color: #617b78;
+        cursor: pointer;
+    }
+
+    .settingsoverlays .settingsOption input {
+        width: 24px;
+        height: 24px;
+        accent-color: #617b78;
+    }
+
+    .settingsSubpageBackButton {
+        position: absolute;
+        bottom: 0;
+        right: 20px;
+
+        border: none;
+        background: none;
+
+        color: lightgray;
+        font-family: "Segoe Print", cursive;
+        font-size: 30px;
+        cursor: pointer;
+    }
+
+    .settingsSubpageBackButton:hover {
+        transform: scale(1.1);
+        color: lightcyan;
+    }

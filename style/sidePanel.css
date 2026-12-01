@@ -1,0 +1,223 @@
+#ui {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+
+    width: 280px;
+    height: 1024px;
+    padding: 85px 0 0;
+    display: flex;
+    flex-direction: column;
+
+    background: #526d6a;
+    border-left: 8px solid #344a48;
+
+    color: lightgray;
+}
+
+    #menuButton {
+        position: absolute;
+        top: 10px;
+        right: 20px;
+
+        width: 240px;
+        height: 65px;
+
+        border: 6px solid #344a48;
+        background: #617b78;
+        
+        font-family: Arial, sans-serif;
+        font-size: 40px;
+        color: lightgray;
+        
+        cursor: pointer;
+    }
+
+        #menuButton:hover {
+            background: #78928f;
+        }
+    
+    #tower-shop {
+        height: 456px;
+        display: grid;
+        grid-template-columns: repeat(2, 96px);
+        grid-template-rows: repeat(4, 96px);
+        column-gap: 8px;
+        row-gap: 8px;
+        padding: 16px 6px;
+        align-items: start;
+        justify-content: center;
+
+        order: 2;
+    }
+
+        .tower-button {
+            width: 96px;
+            height: 96px;
+            display: grid;
+            place-items: center;
+            padding: 0;
+
+            background: transparent;
+            border: 6px solid #344a48;
+            border-radius: 18px 0 0 0;
+
+            cursor: pointer;
+            
+            transition:
+                transform 140ms ease,
+                background-color 140ms ease,
+                border-color 140ms ease,
+                box-shadow 140ms ease,
+                filter 140ms ease;
+        }
+
+            .tower-button img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+
+                transform: rotate(45deg);
+                transition:
+                    transform 140ms ease,
+                    filter 140ms ease;
+            }
+
+            .tower-button:hover {
+                z-index: 1;
+                
+                transform: translateY(-3px);
+                background-color: rgba(255, 255, 255, 0.08);
+                border-color: #b7d8ce #344a48 #344a48 #b7d8ce;
+                box-shadow: 0 5px 12px rgba(0, 0, 0, 0.24);
+            }
+
+            .tower-button:hover img {
+                transform: rotate(45deg) scale(1.08);
+                filter: brightness(1.12);
+            }
+
+            .tower-button.selected {
+                background-color: rgba(151, 205, 176, 0.16);
+                border-color: #a8d9b8 #344a48 #344a48 #a8d9b8;
+                box-shadow: inset 0 0 0 2px rgba(168, 217, 184, 0.25);
+            }
+
+            .tower-button.selected img {
+                animation: towerShopSelectedPulse 1.8s ease-in-out infinite;
+            }
+
+            .tower-button.unaffordable {
+                filter: grayscale(0.85) brightness(0.62);
+                animation: towerShopUnaffordable 360ms ease-out;
+
+                cursor: pointer;
+            }
+
+            .tower-button.unaffordable img {
+                filter: grayscale(1);
+            }
+
+            @keyframes towerShopSelectedPulse {
+                0%,
+                100% {
+                    filter: drop-shadow(0 0 0 rgba(168, 217, 184, 0));
+                    transform: rotate(45deg) scale(1);
+                }
+
+                50% {
+                    filter: drop-shadow(0 0 7px rgba(168, 217, 184, 0.7));
+                    transform: rotate(45deg) scale(1.04);
+                }
+            }
+
+            @keyframes towerShopUnaffordable {
+                0%,
+                100% {
+                    box-shadow: inset 0 0 0 0 rgba(190, 74, 67, 0);
+                }
+
+                45% {
+                    box-shadow: inset 0 0 0 4px rgba(190, 74, 67, 0.42);
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .tower-button,
+                .tower-button img {
+                    transition: none;
+                }
+
+                .tower-button.selected img,
+                .tower-button.unaffordable {
+                    animation: none;
+                }
+            }
+
+    #stats {
+        position: relative;
+        padding: 12px 10px;
+
+        font-family: "Segoe Print", cursive;
+        font-size: 18px;
+
+        order: 3;
+        
+        cursor: default;
+    }
+
+        #money {
+            font-size: 20px;
+            color: #f1c40f !important;
+        }
+
+        #moneyCurrency {
+            font-size: 23px;
+            color: #f1c40f !important;
+        }
+
+        #lives {
+            color: #eb0a0a !important;
+            font-weight: bold;
+        }
+
+        #wave {
+            color: lightcyan !important;
+        }
+
+    #startWaveButton {
+        position: relative;
+        left: auto;
+        align-self: stretch;
+
+        width: 100%;
+        min-height: 36px;
+        height: auto;
+        padding: 0 8px;
+        white-space: nowrap;
+        text-align: center;
+
+        border: none;
+        background: none;
+
+        color: #d3af20 !important;
+        font-family: "Segoe Print", cursive;
+        font-size: 25px;
+        font-style: italic;
+
+        order: 4;
+
+        cursor: pointer;
+    }
+
+    html[lang="pl"] #startWaveButton,
+    html[lang="hu"] #startWaveButton,
+    html[lang="de"] #startWaveButton {
+        font-size: 20px;
+    }
+
+        #startWaveButton:hover {
+            transform: scale(1.15);
+            color: #fdcb02 !important;
+            text-decoration: underline solid #fdcb02 2px;
+        }

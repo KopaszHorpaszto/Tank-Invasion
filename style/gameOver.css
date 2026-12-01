@@ -1,0 +1,150 @@
+#gameOver {
+	position: absolute;
+
+	display: none;
+    inset: 0;
+    z-index: 6;
+	background: #475857;
+}
+
+    #victory,
+    #defeat {
+
+	    width: 760px;
+	    margin: 0px auto 0;
+    }
+
+    /* Header text */
+    #victory h1,
+    #defeat h1 {
+        position: relative;
+	    margin: 0 0 40px;
+
+        border-right: 15px solid #2b3b3b;
+        border-bottom: 15px solid #2b3b3b;
+        border-left: 15px solid #2b3b3b;
+
+	    font-size: 164px;
+        text-align: center;
+        color: #eeebeb;
+	    font-family:'Times New Roman', Times, serif;
+    }
+
+        /* Summary */
+        #victorySummary,
+        #defeatSummary {
+            position: relative;
+            left: 175px;
+
+            gap: 10px;
+	        display:flex;
+            flex-direction: column;
+            white-space: nowrap;
+
+            width: 500px;
+        }
+
+            /* Summary Contents */
+            #victorySummary div,
+            #defeatSummary div {
+                display: flex;
+                flex-direction: row;
+
+                gap: 25px;
+	            padding: 5px;
+
+                text-align: center;
+                font-family: "Segoe Print", cursive;
+                color: lightgray;
+
+                cursor: default;
+        }
+
+                /* Summary Text */
+                #victorySummary span,
+                #defeatSummary span {
+	                font-size: 30px;
+                }
+                
+                /* Summary Numbers */
+                #victorySummary strong,
+                #defeatSummary strong {
+	                font-size: 30px;
+
+                }
+
+                    #tanksDestroyed,
+                    #defeatTanksDestroyed {
+                        color: #fa3030;
+                    }
+
+                        #tanksDestroyed:hover,
+                        #defeatTanksDestroyed:hover {
+                            font-size: 32px;
+                            color: #e66666
+                        }
+
+                    #moneyEarned,
+                    #defeatMoneyEarned {
+                        color: #f1c40f;
+                    }
+
+                        #moneyEarned:hover,
+                        #defeatMoneyEarned:hover {
+                            font-size: 32px;
+                            color: #e0c248;
+                        }
+
+                    #towersPlaced,
+                    #defeatTowersPlaced {
+                        color: #69c8e7;
+                    }
+
+                        #towersPlaced:hover,
+                        #defeatTowersPlaced:hover {
+                            font-size: 32px;
+                            color: #95d0e4;
+                        }
+
+                    #moneySpent,
+                    #defeatMoneySpent {
+                        color: #fdcb01;
+                    }
+
+                        #moneySpent:hover,
+                        #defeatMoneySpent:hover {
+                            font-size: 32px;
+                            color: #e0c248;
+                        }
+
+    /* Back to the main menu & Play again buttons */
+    #victoryButtons button,
+    #defeatButtons button {
+	    border: none;
+        background: #475857;
+        color: lightgray;
+	    font-family: "Segoe Print", cursive;
+	    font-size: 25px;
+
+	    cursor: pointer;
+    }
+
+        #playAgainButton,
+        #defeatPlayAgainButton {
+            position: absolute;
+            right: 25px;
+            bottom: 15px;
+        }
+
+        #victoryMainMenuButton,
+        #defeatMainMenuButton {
+            position: absolute;
+            left: 25px;
+            bottom: 15px;
+        }
+
+            #victoryButtons button:hover,
+            #defeatButtons button:hover {
+                font-size: 27px;
+                color: lightcyan;
+            }
