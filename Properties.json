@@ -1,0 +1,10 @@
+{   
+    "gameId": "tankinvasion",
+    "displayName": "Tank Invasion",
+    "version": "1.0.0",
+    "launch": {
+        "type": "browser",
+        "entryPoint": "index.html"
+    },
+    "arguments": ["-fullscreen"]
+}

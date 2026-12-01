@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title data-i18n="mainmenu.title">Tank Invasion</title>
+
+    <link rel="stylesheet" href="style/main.css">
+</head>
+
+<body>
+    <div id="game-container">
+
+        <div id="game-stage">
+                
+            <!-- Main Menu -->
+            <div id="mainMenuOverlay">
+                <button id="mainMenuMuteButton" class="sharedmutebutton" aria-label="Mute audio" data-i18n-attr="aria-label:audio.mute">
+                    <img src="assets/textures/icons/unmutedIcon.png" alt="Audio unmuted" data-i18n-attr="alt:audio.unmuted">
+                </button>
+
+                <h1 id="mainMenuTitle" data-i18n="mainmenu.title">Tank Invasion</h1>
+
+                <div id="mainMenuButtons">
+                    <button id="playButton" data-i18n="mainmenu.play">
+                        Play
+                    </button>
+
+                    <button id="mainmenuSettingsIcon" class="sharedsettings" aria-label="Settings" data-i18n-attr="aria-label:settings.title">
+                        <img src="assets/textures/icons/settings.png" alt="">
+                    </button>
+
+                    <button id="quitButton" data-i18n="mainmenu.quit">
+                        Quit Game
+                    </button>
+
+                    <button id="creditsButton" data-i18n="mainmenu.credits">
+                        Credits
+                    </button>
+
+                </div>
+
+                <div id="quitConfirmation" role="dialog" aria-modal="true" aria-labelledby="quitConfirmationTitle" aria-describedby="quitConfirmationMessage" aria-hidden="true">
+                    <div id="quitConfirmationPanel">
+                        <h2 id="quitConfirmationTitle" data-i18n="menu.confirmTitle">Are you sure?</h2>
+                        <p id="quitConfirmationMessage" data-i18n="mainmenu.confirmQuit">Are you sure you want to quit the game?</p>
+                        <div>
+                            <button id="quitConfirmationYes" data-i18n="menu.yes">Yes</button>
+                            <button id="quitConfirmationNo" data-i18n="menu.no">No</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="versionInfo">v1.0 ©</div>
+
+            </div>
+
+            <!-- Settings -->
+            <div id="settingsOverlay">
+                <div id="settingsHeader">
+                    <h1 id="settingsTitle" data-i18n="settings.title">Settings</h1>
+                    <div id="settingsIcon">
+                        <img src="assets/textures/icons/settings.png" alt="">
+                    </div>
+                </div>
+            
+                <div id="settingsButtons">
+                    <button id="audioSettings" class="settingsButtons"><span aria-hidden="true">-&gt; </span><span data-i18n="settings.audio">Audio</span></button>
+
+                    <button id="languageSettings" class="settingsButtons"><span aria-hidden="true">-&gt; </span><span data-i18n="settings.language">Language</span></button>
+
+                    <button id="controlSettings" class="settingsButtons"><span aria-hidden="true">-&gt; </span><span data-i18n="settings.controls">Controls</span></button>
+
+                    <button id="advancedSettings" class="settingsButtons"><span aria-hidden="true">-&gt; </span><span data-i18n="settings.advanced">Advanced</span></button>
+
+                </div>
+
+                <button id="settingsBackButton" data-i18n="settings.back">Back</button>
+
+                <div id="audioSettingsOverlay" class="settingsoverlays" aria-hidden="true">
+                    <h2 data-i18n="audio.title">Audio Settings</h2>
+                    <div class="audioVolumeSettings">
+                        <label class="audioThemeControl" for="musicThemeSelect">
+                            <span data-i18n="audio.theme">Theme</span>
+                            <select id="musicThemeSelect"></select>
+                        </label>
+                        <label class="audioVolumeControl" for="masterVolumeSlider">
+                            <span data-i18n="audio.mastervolume">Master volume</span>
+                            <output id="masterVolumeValue" for="masterVolumeSlider">100%</output>
+                            <input id="masterVolumeSlider" type="range" min="0" max="100" value="100">
+                        </label>
+                        <label class="audioVolumeControl" for="musicVolumeSlider">
+                            <span data-i18n="audio.music">Music</span>
+                            <output id="musicVolumeValue" for="musicVolumeSlider">50%</output>
+                            <input id="musicVolumeSlider" type="range" min="0" max="100" value="50">
+                        </label>
+                        <label class="audioVolumeControl" for="sfxVolumeSlider">
+                            <span data-i18n="audio.soundeffects">Sound effects</span>
+                            <output id="sfxVolumeValue" for="sfxVolumeSlider">50%</output>
+                            <input id="sfxVolumeSlider" type="range" min="0" max="100" value="50">
+                        </label>
+                    </div>
+                    <button class="settingsSubpageBackButton" data-i18n="settings.subpageback">Back to Settings</button>
+                </div>
+
+                <div id="languageSettingsOverlay" class="settingsoverlays" aria-hidden="true">
+                    <h2 data-i18n="language.title">Language Settings</h2>
+                    <label class="languageSelectControl" for="languageSelect">
+                        <span data-i18n="language.label">Language</span>
+                        <select id="languageSelect">
+                            <option value="en" data-i18n="language.english">English</option>
+                            <option value="hu" data-i18n="language.hungarian">Hungarian</option>
+                            <option value="de" data-i18n="language.german">German</option>
+                            <option value="pl" data-i18n="language.polish">Polish</option>
+                        </select>
+                    </label>
+                    <button class="settingsSubpageBackButton" data-i18n="settings.subpageback">Back to Settings</button>
+                </div>
+
+                <div id="controlSettingsOverlay" class="settingsoverlays" aria-hidden="true">
+                    <h2 data-i18n="settings.controls">Controls</h2>
+                    <div class="keybind-list">
+                        <div class="keybind-row">
+                            <span data-i18n="controls.bind.towerLight">Select light tower</span>
+                            <button type="button" data-keybind="towerLight" aria-pressed="false"></button>
+                        </div>
+                        <div class="keybind-row">
+                            <span data-i18n="controls.bind.towerMedium">Select medium tower</span>
+                            <button type="button" data-keybind="towerMedium" aria-pressed="false"></button>
+                        </div>
+                        <div class="keybind-row">
+                            <span data-i18n="controls.bind.towerRocket">Select rocket tower</span>
+                            <button type="button" data-keybind="towerRocket" aria-pressed="false"></button>
+                        </div>
+                        <div class="keybind-row">
+                            <span data-i18n="controls.bind.towerHeavy">Select heavy tower</span>
+                            <button type="button" data-keybind="towerHeavy" aria-pressed="false"></button>
+                        </div>
+                        <div class="keybind-row">
+                            <span data-i18n="controls.bind.towerTesla">Select tesla tower</span>
+                            <button type="button" data-keybind="towerTesla" aria-pressed="false"></button>
+                        </div>
+                        <div class="keybind-row">
+                            <span data-i18n="controls.bind.towerLaser">Select laser tower</span>
+                            <button type="button" data-keybind="towerLaser" aria-pressed="false"></button>
+                        </div>
+                        <div class="keybind-row">
+                            <span data-i18n="controls.bind.towerSlowing">Select slowing tower</span>
+                            <button type="button" data-keybind="towerSlowing" aria-pressed="false"></button>
+                        </div>
+                        <div class="keybind-row">
+                            <span data-i18n="controls.bind.towerShrink">Select shrinking tower</span>
+                            <button type="button" data-keybind="towerShrink" aria-pressed="false"></button>
+                        </div>
+                        <div class="keybind-row">
+                            <span data-i18n="controls.bind.upgradeTower">Upgrade tower</span>
+                            <button type="button" data-keybind="upgradeTower" aria-pressed="false"></button>
+                        </div>
+                        <div class="keybind-row">
+                            <span data-i18n="controls.bind.sellTower">Sell tower</span>
+                            <button type="button" data-keybind="sellTower" aria-pressed="false"></button>
+                        </div>
+                        <div class="keybind-row">
+                            <span data-i18n="controls.bind.toggleHealthBars">Toggle enemy healthbars</span>
+                            <button type="button" data-keybind="toggleHealthBars" aria-pressed="false"></button>
+                        </div>
+                        <div class="keybind-row">
+                            <span data-i18n="controls.bind.startWave">Start wave</span>
+                            <button type="button" data-keybind="startWave" aria-pressed="false"></button>
+                        </div>
+                        <div class="keybind-row">
+                            <span data-i18n="controls.bind.autoStartOn">Switch auto-start ON</span>
+                            <button type="button" data-keybind="autoStartOn" aria-pressed="false"></button>
+                        </div>
+                        <div class="keybind-row">
+                            <span data-i18n="controls.bind.autoStartOff">Switch auto-start OFF</span>
+                            <button type="button" data-keybind="autoStartOff" aria-pressed="false"></button>
+                        </div>
+                        <div class="keybind-row">
+                            <span data-i18n="controls.bind.speedHalf">Change game speed to 0.5x</span>
+                            <button type="button" data-keybind="speedHalf" aria-pressed="false"></button>
+                        </div>
+                        <div class="keybind-row">
+                            <span data-i18n="controls.bind.speedOne">Change game speed to 1x</span>
+                            <button type="button" data-keybind="speedOne" aria-pressed="false"></button>
+                        </div>
+                        <div class="keybind-row">
+                            <span data-i18n="controls.bind.speedTwo">Change game speed to 2x</span>
+                            <button type="button" data-keybind="speedTwo" aria-pressed="false"></button>
+                        </div>
+                        <div class="keybind-row">
+                            <span data-i18n="controls.bind.openMenu">Open menu</span>
+                            <button type="button" data-keybind="openMenu" aria-pressed="false"></button>
+                        </div>
+                        <div class="keybind-row">
+                            <span data-i18n="controls.bind.showTowerRange">Show tower range</span>
+                            <button type="button" data-keybind="showTowerRange" aria-pressed="false"></button>
+                        </div>
+                        <div class="keybind-row">
+                            <span data-i18n="controls.bind.subornTank">Suborn tank</span>
+                            <button type="button" data-keybind="subornTank" aria-pressed="false"></button>
+                        </div>
+                    </div>
+                    <p id="keybindStatus" data-i18n="controls.keybind.instruction" role="status" aria-live="polite">Click a binding to change it. Left, right, and middle mouse buttons cannot be assigned.</p>
+                    <button id="resetKeybindsButton" type="button" data-i18n="controls.keybind.reset">Reset to defaults</button>
+                    <button class="settingsSubpageBackButton" data-i18n="settings.subpageback">Back to Settings</button>
+                </div>
+
+                <div id="advancedSettingsOverlay" class="settingsoverlays" aria-hidden="true">
+                    <h2 data-i18n="settings.advanced">Advanced</h2>
+                    <div class="advancedSettingsOptions">
+                        <label class="settingsOption">
+                            <input id="realTimeStatUpdateToggle" type="checkbox">
+                            <span data-i18n="advanced.activityFeed">Real-time stat update</span>
+                        </label>
+                        <label class="settingsOption">
+                            <input id="waveStackingToggle" type="checkbox">
+                            <span data-i18n="advanced.waveStacking">Wave stacking</span>
+                        </label>
+                        <label class="settingsOption advancedSelectOption">
+                            <span data-i18n="advanced.autoStartDefault">Auto-start default state</span>
+                            <select id="autoStartDefaultSelect">
+                                <option value="on" data-i18n="advanced.on">ON</option>
+                                <option value="off" data-i18n="advanced.off">OFF</option>
+                            </select>
+                        </label>
+                        <label class="settingsOption">
+                            <input id="showTipsToggle" type="checkbox">
+                            <span data-i18n="advanced.tips">Show tips</span>
+                        </label>
+                        <label class="settingsOption">
+                            <input id="pauseWhenUnfocusedToggle" type="checkbox">
+                            <span data-i18n="advanced.pauseWhenUnfocused">Pause game if not in focus</span>
+                        </label>
+                    </div>
+                    <button class="settingsSubpageBackButton" data-i18n="settings.subpageback">Back to Settings</button>
+                </div>
+
+            </div>
+
+            <!-- Credits -->
+            <div id="creditsOverlay">
+
+                    <p id="creditsDeveloper">Hami Nyami</p>
+                    <p id="creditsRealPic" data-i18n="credits.realpic">Real pic btw</p>
+                    <img src="assets/textures/icons/sid.png" alt="Hami Nyami" id="creditsDeveloperImage">
+
+                <button id="creditsBackButton" data-i18n="credits.back">Back</button>
+
+            </div>
+
+            <!-- Map Selection -->
+            <div id="mapSelectionOverlay">
+                <button id="mapSelectionMuteButton" class="sharedmutebutton" aria-label="Mute audio" data-i18n-attr="aria-label:audio.mute">
+                    <img src="assets/textures/icons/unmutedIcon.png" alt="Audio unmuted" data-i18n-attr="alt:audio.unmuted">
+                </button>
+
+                <h1 id="mapSelectionTitle" data-i18n="mapselection.title">Select Map</h1>
+
+                <div id="mapSelection">
+                    <button data-map="1" aria-label="Select Map 1" data-i18n-attr="aria-label:mapselection.select1">
+                        <img src="assets/textures/1.png" alt="Map 1" data-i18n-attr="alt:mapselection.map1">
+                    </button>
+
+                    <button data-map="2" aria-label="Select Map 2" data-i18n-attr="aria-label:mapselection.select2">
+                        <img src="assets/textures/2.png" alt="Map 2" data-i18n-attr="alt:mapselection.map2">
+                    </button>
+
+                    <button data-map="3" aria-label="Select Map 3" data-i18n-attr="aria-label:mapselection.select3">
+                        <img src="assets/textures/3.png" alt="Map 3" data-i18n-attr="alt:mapselection.map3">
+                    </button>
+
+                    <button data-map="4" aria-label="Select Map 4" data-i18n-attr="aria-label:mapselection.select4">
+                        <img src="assets/textures/4.png" alt="Map 4" data-i18n-attr="alt:mapselection.map4">
+                    </button>
+
+                    <button data-map="5" aria-label="Select Map 5" data-i18n-attr="aria-label:mapselection.select5">
+                        <img src="assets/textures/5.png" alt="Map 5" data-i18n-attr="alt:mapselection.map5">
+                    </button>
+
+                    <button data-map="6" aria-label="Select Map 6" data-i18n-attr="aria-label:mapselection.select6">
+                        <img src="assets/textures/6.png" alt="Map 6" data-i18n-attr="alt:mapselection.map6">
+                    </button>
+                </div>
+
+                <button id="mapselectionSettingsIcon" class="sharedsettings" aria-label="Settings" data-i18n-attr="aria-label:settings.title">
+                        <img src="assets/textures/icons/settings.png" alt="">
+                </button>
+
+                <button id="backToMainMenuButton" data-i18n="mapselection.back">Back to Main Menu</button>
+            </div> 
+
+            <!-- Game Tweaks -->
+            <div id="gameTweaksOverlay" aria-hidden="true">
+                <button id="gameTweaksMuteButton" class="sharedmutebutton" aria-label="Mute audio" data-i18n-attr="aria-label:audio.mute">
+                    <img src="assets/textures/icons/unmutedIcon.png" alt="Audio unmuted" data-i18n-attr="alt:audio.unmuted">
+                </button>
+                <button id="gameTweaksSettingsIcon" class="sharedsettings" aria-label="Settings" data-i18n-attr="aria-label:settings.title">
+                    <img src="assets/textures/icons/settings.png" alt="">
+                </button>
+                <h1 data-i18n="gametweaks.title">Game Setup</h1>
+                <h2 id="gameTweaksMapName"></h2>
+
+                <section id="gameTweaksDifficulty">
+                    <h3 data-i18n="gametweaks.difficulty">Difficulty</h3>
+                    <div class="difficultyOptions">
+                        <label>
+                            <input type="radio" name="gameDifficulty" value="easy">
+                            <span data-i18n="gametweaks.easy">Easy</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="gameDifficulty" value="normal" checked>
+                            <span data-i18n="gametweaks.normal">Normal</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="gameDifficulty" value="hard">
+                            <span data-i18n="gametweaks.hard">Hard</span>
+                        </label>
+                    </div>
+                </section>
+
+                <section id="gameTweaksOverview">
+                    <div>
+                        <h3 data-i18n="gametweaks.totalWaves">Total waves</h3>
+                        <p id="gameTweaksWaveCount"></p>
+                    </div>
+                    <div>
+                        <h3 data-i18n="gametweaks.startingMoney">Starting money</h3>
+                        <p>$<span id="gameTweaksStartingMoney"></span></p>
+                    </div>
+                    <div>
+                        <h3 data-i18n="gametweaks.startingLives">Starting lives</h3>
+                        <p id="gameTweaksStartingLives"></p>
+                    </div>
+                </section>
+
+                <section id="gameTweaksDescription">
+                    <h3 data-i18n="gametweaks.mapDescription">Map description</h3>
+                    <p id="gameTweaksMapDescription"></p>
+                </section>
+
+                <button id="gameTweaksBackButton" data-i18n="gametweaks.back">Back to Maps</button>
+                <button id="gameTweaksStartButton" data-i18n="gametweaks.start">Start Game</button>
+            </div>
+
+            <!-- Game Over -->
+            <div id="gameOver" aria-hidden="true">
+                <!-- Victory -->
+                <div id="victory" aria-hidden="true">
+                    <h1 data-i18n="gameover.victory">Victory</h1>
+
+                    <div id="victorySummary">
+                        <div>
+                            <span data-i18n="gameover.tanksdestroyed">Tanks destroyed:</span>
+                            <strong id="tanksDestroyed">0</strong>
+                        </div>
+
+                        <div>
+                            <span data-i18n="gameover.moneyearned">Money earned:</span>
+                            <strong id="moneyEarned">$0</strong>
+                        </div>
+
+                        <div>
+                            <span data-i18n="gameover.towersplaced">Towers placed:</span>
+                            <strong id="towersPlaced">0</strong>
+                        </div>
+
+                        <div>
+                            <span data-i18n="gameover.moneyspent">Money spent:</span>
+                            <strong id="moneySpent">$0</strong>
+                        </div>
+                    </div>
+
+                    <div id="victoryButtons">
+                        <button id="playAgainButton" data-i18n="gameover.playagain">Play again</button>
+                        <button id="victoryMainMenuButton" data-i18n="gameover.mainmenu">Back to the main menu</button>
+                    </div>
+
+                </div>
+
+                <!-- Defeat -->
+                <div id="defeat" aria-hidden="true">
+                    <h1 data-i18n="gameover.defeat">Defeat</h1>
+
+                    <div id="defeatSummary">
+                        <div>
+                            <span data-i18n="gameover.tanksdestroyed">Tanks destroyed:</span>
+                            <strong id="defeatTanksDestroyed">0</strong>
+                        </div>
+
+                        <div>
+                            <span data-i18n="gameover.moneyearned">Money earned:</span>
+                            <strong id="defeatMoneyEarned">$0</strong>
+                        </div>
+
+                        <div>
+                            <span data-i18n="gameover.towersplaced">Towers placed:</span>
+                            <strong id="defeatTowersPlaced">0</strong>
+                        </div>
+
+                        <div>
+                            <span data-i18n="gameover.moneyspent">Money spent:</span>
+                            <strong id="defeatMoneySpent">$0</strong>
+                        </div>
+                    </div>
+
+                    <div id="defeatButtons">
+                        <button id="defeatPlayAgainButton" data-i18n="gameover.retry">Retry</button>
+                        <button id="defeatMainMenuButton" data-i18n="gameover.mainmenu">Back to the main menu</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        <!-- Game -->
+        <canvas id="gameCanvas"></canvas>
+        <canvas id="gameNotificationCanvas" aria-hidden="true"></canvas>
+
+            <!-- Menu -->
+            <div id="menuOverlay" aria-hidden="true">
+
+                <div id="menuPanel">
+                    <h1 data-i18n="menu.title">Menu</h1>
+                    <div id="menuStats">
+                        <div><span data-i18n="menu.towersPlaced">Towers placed</span><strong id="menuTowersPlaced">0</strong></div>
+                        <div><span data-i18n="menu.wavesLeft">Waves left</span><strong id="menuWavesLeft">0</strong></div>
+                        <div><span data-i18n="menu.gameDuration">Game length</span><strong id="menuGameDuration">00:00:00</strong></div>
+                        <div><span data-i18n="menu.currentDifficulty">Current Difficulty</span><strong id="menuCurrentDifficulty">Normal</strong></div>
+                    </div>
+                    <div id="menuButtons">
+                        <button id="menuMainButton" data-i18n="menu.mainmenu">Main Menu</button>
+                        <button id="menuSettingsButton" data-i18n="menu.settings">Settings</button>
+                        <button id="menuRestartButton" data-i18n="menu.restart">Restart</button>
+                        <button id="menuResumeButton" data-i18n="menu.resume">Resume</button>
+                    </div>
+                    <div id="gameConfirmation" role="dialog" aria-modal="true" aria-labelledby="gameConfirmationTitle" aria-describedby="gameConfirmationMessage" aria-hidden="true">
+                        <div id="gameConfirmationPanel">
+                            <h2 id="gameConfirmationTitle" data-i18n="menu.confirmTitle">Are you sure?</h2>
+                            <p id="gameConfirmationMessage"></p>
+                            <div>
+                                <button id="gameConfirmationYes" data-i18n="menu.yes">Yes</button>
+                                <button id="gameConfirmationNo" data-i18n="menu.no">No</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Game Settings -->
+            <div id="gameSettings">
+
+                <button id="inGameMuteButton" aria-label="Mute audio" data-i18n-attr="aria-label:audio.mute">
+                    <img src="assets/textures/icons/unmutedIcon.png" alt="Audio unmuted" data-i18n-attr="alt:audio.unmuted">
+                </button>
+
+                <button id="help" aria-label="Help" data-i18n="game.help">
+                    Help
+                </button>
+
+                <div class="gameOptions">
+                    <div id="auto-start">
+                        <button id="autoStartButton">
+                            Auto-start: OFF
+                        </button>
+                    </div>
+
+                    <div id="gameSpeedModifier">
+                        <button data-speed="0.5" class="gameSpeed" data-i18n="game.speed.half">
+                            0.5x
+                        </button>
+
+                        <button data-speed="1" class="gameSpeed active" data-i18n="game.speed.one">
+                            1x
+                        </button>
+
+                        <button data-speed="2" class="gameSpeed" data-i18n="game.speed.two">
+                            2x
+                        </button>
+                    </div>
+                </div>
+                    
+            </div>
+
+            <div id="helpOverlay" aria-hidden="true">
+                <div id="helpContent" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+                    <h1 id="helpTitle" data-i18n="help.title">How to play</h1>
+
+                    <section>
+                        <h2 data-i18n="help.objective.title">Objective</h2>
+                        <p data-i18n="help.objective.body">Protect your base from enemy tanks.</p>
+                    </section>
+
+                    <section>
+                        <h2 data-i18n="help.build.title">Build and upgrade</h2>
+                        <p data-i18n="help.build.body">Choose a tower from the shop and place it on an empty tile.</p>
+                    </section>
+
+                    <section>
+                        <h2 data-i18n="help.battle.title">Control the battle</h2>
+                        <p data-i18n="help.battle.body">Start waves and adjust the game speed.</p>
+                    </section>
+
+                    <section>
+                        <h2 data-i18n="help.controls.title">Controls</h2>
+                        <p data-i18n="help.controls.body">Find and customize keyboard shortcuts in Settings.</p>
+                    </section>
+                </div>
+
+                <button id="backFromHelpButton" data-i18n="help.back">
+                    Back to game
+                </button>
+            </div>
+
+            <!-- UI -->
+            <div id="ui">
+
+                <!-- Menu button-->
+                <button id="menuButton" data-i18n="game.menu">
+                    Menu
+                </button>
+
+                <!-- Stats -->
+                <div id="stats">
+                    <div id="moneyStat">
+                        <span data-i18n="game.money">money</span>: <span id="moneyCurrency">$</span><span id="money">100</span>
+                        
+                    </div>
+
+                    <div id="liveStat">
+                        <span data-i18n="game.lives">lives</span>: <span id="lives">20</span>
+
+                    </div>
+
+                    <div id="waveStat">
+                        <span data-i18n="game.waves">waves</span>: <span id="wave">0</span>
+
+                    </div>
+
+                </div>
+
+                <!-- Start wave button -->
+                    <button id="startWaveButton" data-i18n="game.startwave">
+                        start wave
+                    </button>
+
+                <!-- Tower shop -->
+                <div id="tower-shop">
+                    <button class="tower-button" data-tower="light" aria-label="Light Tower" data-i18n-attr="aria-label:tower.light.name">
+                        <img src="assets/textures/sprites/towers/lightTowerIcon.png" alt="">
+                    </button>
+
+                    <button class="tower-button" data-tower="medium" aria-label="Medium Tower" data-i18n-attr="aria-label:tower.medium.name">
+                        <img src="assets/textures/sprites/towers/MediumTowerIcon.png" alt="">
+                    </button>
+
+                    <button class="tower-button" data-tower="rocket" aria-label="Rocket Tower" data-i18n-attr="aria-label:tower.rocket.name">
+                        <img src="assets/textures/sprites/towers/rocketTowerIcon.png" alt="">
+                    </button>
+
+                    <button class="tower-button" data-tower="heavy" aria-label="Heavy Tower" data-i18n-attr="aria-label:tower.heavy.name">
+                        <img src="assets/textures/sprites/towers/heavyTowerIcon.png" alt="">
+                    </button>
+
+                    <button class="tower-button" data-tower="tesla" aria-label="Tesla Tower" data-i18n-attr="aria-label:tower.tesla.name">
+                        <img src="assets/textures/sprites/towers/teslaTowerIcon.png" alt="">
+                    </button>
+
+                    <button class="tower-button" data-tower="laser" aria-label="Laser Tower" data-i18n-attr="aria-label:tower.laser.name">
+                        <img src="assets/textures/sprites/towers/laserTowerIcon.png" alt="">
+                    </button>
+
+                    <button class="tower-button" data-tower="slowing" aria-label="Slowing Tower" data-i18n-attr="aria-label:tower.slowing.name">
+                        <img src="assets/textures/sprites/towers/slowingTowerIcon.png" alt="">
+                    </button>
+
+                    <button class="tower-button" data-tower="shrink" aria-label="Armor Shrinking Tower" data-i18n-attr="aria-label:tower.shrink.name">
+                        <img src="assets/textures/sprites/towers/shrinkTowerIcon.png" alt="">
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Tower information -->
+                <div id="tower-info">
+                    <div id="tower-info-drag-handle" aria-hidden="true"></div>
+                    <div id="tower-info-name">
+                        <img id="tower-info-icon" alt="">
+                        <span id="tower-info-title"></span>
+                    </div>
+                    <div id="tower-info-cost">$20</div>
+                    <div id="tower-info-description" data-i18n="game.towerdescription.empty">Select a tower from the shop to place it and view its stats.</div>
+
+                    <div id="tower-info-stats">
+                        <span>
+                            <span class="stat-label" data-i18n="game.towerdamage">damage:</span>
+                                <b id="info-damage" class="towervalue">25</b>
+                        </span>
+
+                        <span>
+                            <span class="stat-label" data-i18n="game.towerlevel">level:</span>
+                                <b id="info-level">base</b>
+                        </span>
+
+                        <span>
+                            <span class="stat-label" data-i18n="game.towerfirerate">fire rate:</span>
+                                <b id="info-fire-rate">1.5</b>
+                        </span>
+
+                        <span>
+                            <span class="stat-label" data-i18n="game.towerrange">range:</span>
+                                <b id="info-range">75</b>
+                        </span>
+
+                        <span id="info-slow-container">
+                            <span class="stat-label" data-i18n="game.towerslow">slow:</span>
+                                <b id="info-slow">0</b>
+                        </span>
+                        <span id="info-shrink-container">
+                            <span class="stat-label" data-i18n="game.towershrink">shrink:</span>
+                                <b id="info-shrink">0</b>
+                        </span>
+                        <span id="info-collect-container">
+                            <span class="stat-label" data-i18n="game.towercollect">collect:</span>
+                                <b id="info-collect">0</b>
+                        </span>
+                    </div>
+
+                        <div id="tower-action-buttons">
+                            <button id="upgradePlacedTowerButton" aria-label="Upgrade tower" data-i18n-attr="aria-label:game.towerupgrade">
+                            <img src="assets/textures/icons/upgradeIcon.png" alt="">
+                            </button>
+
+                            <button id="sellPlacedTowerButton" aria-label="Sell tower" data-i18n-attr="aria-label:game.towersell">
+                            <img src="assets/textures/icons/sellIcon.png" alt="">
+                            </button>
+
+                            <div id="upgradeCostPopup" class="tower-action-popup" aria-live="polite"></div>
+                            <div id="sellValuePopup" class="tower-action-popup" aria-live="polite"></div>
+                        </div>
+
+                        <button id="cancelPlacementButton" data-i18n="game.towercancel">
+                            cancel
+                        </button>
+                    
+                </div>
+
+            <!-- Enemy information -->
+            <div id="enemy-info">
+                <div id="enemy-info-name"></div>
+
+                <img id="enemy-info-icon" alt="">
+
+                <div id="enemy-info-health">
+                    <div id="enemy-info-health-bar"></div>
+                </div>
+
+                <button id="cancelEnemySelectionButton" data-i18n="game.enemycancel">
+                    cancel
+                </button>
+
+                <button id="subornEnemy">
+                    <img src="assets/textures/icons/subornIcon.png" alt="">
+                </button>
+                <div id="subornCostPopup" class="tower-action-popup" aria-live="polite"></div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="scripts/main.js"></script>
+</body>
+</html>
